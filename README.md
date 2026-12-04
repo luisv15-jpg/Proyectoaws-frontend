@@ -63,3 +63,21 @@ types/        tipos compartidos
 ## Autor
 
 Luis Abel Vasquez Medina
+
+## Demo sin backend
+
+La rama `demo` incluye un modo que funciona sin la API ni AWS, pensado para mostrar el proyecto:
+las peticiones las responde el navegador con datos de ejemplo (`lib/demo/`) y los cambios se
+guardan en `localStorage`. Una franja arriba permite entrar como cliente o como administrador
+y reiniciar los datos.
+
+```bash
+NEXT_PUBLIC_DEMO=1 NEXT_PUBLIC_BASE_PATH=/demos/velvet pnpm build
+```
+
+Genera una exportación estática en `out/`, lista para servir en
+`https://luisv15-jpg.github.io/demos/velvet/`. Sin `NEXT_PUBLIC_DEMO` el proyecto funciona igual
+que antes, contra el backend.
+
+Cuentas de la demo: `cliente@velvet.pe` y `admin@velvet.pe` (cualquier contraseña). Las fotos de
+productos están en `public/demo/productos/`.

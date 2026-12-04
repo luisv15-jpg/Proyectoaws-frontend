@@ -111,19 +111,6 @@ export default function AdminProductsPage() {
     } finally {
       setLoading(false);
     }
-
-    useEffect(() => {
-      fetchProducts(1, rows);
-    }, []);
-
-    const onPageChange = (event: any) => {
-      const newPage = event.page + 1;
-      const newRows = event.rows;
-      setFirst(event.first);
-      setRows(newRows);
-      fetchProducts(newPage, newRows);
-    }
-
   };
 
   const handleCreateProduct = async () => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCart } from '@/contexts/CartContext';
@@ -12,6 +12,7 @@ import { Divider } from 'primereact/divider';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import api from '@/lib/api';
+import { IS_DEMO } from '@/lib/demo/config';
 import toast from 'react-hot-toast';
 import styles from './page.module.css';
 
@@ -38,6 +39,7 @@ export default function CheckoutPage() {
   const [step, setStep] = useState(1);
   const [loadingSubmit, setLoadingSubmit] = useState(false);
   const [isReloading, setIsReloading] = useState(false);
+  const orderPlaced = useRef(false);
   const [shippingInfo, setShippingInfo] = useState<ShippingInfo>({
     nombre: '',
     dni: '',
@@ -63,7 +65,8 @@ export default function CheckoutPage() {
         if (!sessionStorage.getItem('checkout_reloaded')) {
           sessionStorage.setItem('checkout_reloaded', 'true');
           setIsReloading(true);
-          router.refresh();
+          // router.refresh() no reinicia el estado del cliente y la página se quedaba en «Cargando...».
+          window.location.reload();
         }
       });
     }
@@ -85,7 +88,8 @@ export default function CheckoutPage() {
     if (!user && !loading && !isReloading) {
       router.push('/login');
     }
-    if (user && items.length === 0 && !cartLoading) {
+    // Tras confirmar, el carrito queda vacío a propósito: no hay que volver a él.
+    if (user && items.length === 0 && !cartLoading && !orderPlaced.current) {
       router.push('/cart');
     }
   }, [user, items, loading, cartLoading, router, isReloading]);
@@ -114,13 +118,15 @@ export default function CheckoutPage() {
       };
 
       const response = await api.post('/orders', orderData);
+      orderPlaced.current = true;
 
       await clearCart();
 
       sessionStorage.removeItem('checkout_reloaded');
 
       toast.success('Pedido realizado exitosamente');
-      router.push(`/orders/${response.data.order.id}`);
+      // En la demo no hay página de detalle del pedido: se muestra en «Mi perfil».
+      router.push(IS_DEMO ? '/profile' : `/orders/${response.data.order.id}`);
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Error al procesar el pedido');
     } finally {

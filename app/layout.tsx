@@ -8,6 +8,8 @@ import { PrimeReactProvider } from 'primereact/api';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { CartProvider } from '@/contexts/CartContext';
 import { Toaster } from 'react-hot-toast';
+import DemoBanner from '@/components/demo/DemoBanner';
+import { IS_DEMO } from '@/lib/demo/config';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,6 +29,7 @@ export default function RootLayout({
         <PrimeReactProvider>
           <AuthProvider>
             <CartProvider>
+              {IS_DEMO && <DemoBanner />}
               {children}
               <Toaster position="top-right" />
             </CartProvider>

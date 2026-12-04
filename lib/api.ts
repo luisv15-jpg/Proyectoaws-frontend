@@ -1,11 +1,15 @@
 import axios from 'axios';
+import { IS_DEMO } from './demo/config';
+import { demoAdapter } from './demo/adapter';
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api',
+  baseURL: IS_DEMO ? '' : process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api',
   headers: {
     'Content-Type': 'application/json',
   },
   withCredentials: true,
+  // En modo demo las peticiones las responde el navegador con datos de ejemplo.
+  ...(IS_DEMO && { adapter: demoAdapter }),
 });
 
 // Interceptor para agregar token a cada request

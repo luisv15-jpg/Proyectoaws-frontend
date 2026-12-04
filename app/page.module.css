@@ -21,7 +21,7 @@
       rgba(17, 17, 17, 0.6),
       rgba(17, 17, 17, 0.6)
     ),
-    url('/hero-section.jpeg') bottom center/cover no-repeat;
+    url('../public/hero-section.jpeg') bottom center/cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;

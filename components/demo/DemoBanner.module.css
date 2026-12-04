@@ -1,0 +1,70 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.55rem 1rem;
+  background: #1a1a1a;
+  color: #f5f0e8;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.text {
+  margin: 0;
+}
+
+.text strong {
+  color: #c9a96e;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.actions button {
+  border: 1px solid #c9a96e;
+  background: #c9a96e;
+  color: #1a1a1a;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button:hover:not(:disabled) {
+  background: #e0c590;
+}
+
+.actions button.ghost {
+  background: transparent;
+  color: #f5f0e8;
+}
+
+.actions button.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* En el panel de admin la barra lateral es fija: la franja empieza a su derecha. */
+@media (min-width: 769px) {
+  .admin {
+    margin-left: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin {
+    padding-left: 4.5rem;
+  }
+}

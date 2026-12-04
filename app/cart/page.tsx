@@ -12,15 +12,16 @@ import Navbar from '@/components/layout/Navbar';
 import styles from './page.module.css';
 
 export default function CartPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { items, total, loading, updateQuantity, removeItem, clearCart } = useCart();
   const router = useRouter();
 
+  // Se espera a que cargue la sesión (no el carrito) antes de mandar al login.
   useEffect(() => {
-    if (!user && !loading) {
+    if (!user && !authLoading) {
       router.push('/login');
     }
-  }, [user, loading, router]);
+  }, [user, authLoading, router]);
 
   const handleUpdateQuantity = async (cartItemId: string, newQuantity: number) => {
     if (newQuantity < 1) return;
